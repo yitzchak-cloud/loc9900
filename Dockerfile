@@ -16,4 +16,4 @@ COPY . .
 EXPOSE 8000
 
 # פקודת ההרצה של FastAPI באמצעות uvicorn
-CMD ["uvicorn", "server.py:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8000"]
