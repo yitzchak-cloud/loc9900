@@ -26,6 +26,7 @@ MEMBERS = [
     {"name": "ישראל ירבלום",    "team": "DevOps"},
     {"name": "גל חאזי",         "team": "רוחבי"},
     {"name": "עדן זיסו",        "team": "רוחבי"},
+    {"name": "יוסף דהן",        "team": "רוחבי"},
 ]
 
 # day_key → Hebrew name (the 7 days we track)
