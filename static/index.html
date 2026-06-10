@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>כס״ל ושליטה — ענן 9900 | מערכת ניהול משימות מתקדמת</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+
+      --transition-smooth: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      --transition-spring: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+
+      /* Light mode */
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #f1f4f9;
+      --surface-elevated: #ffffff;
+      --text-primary: #0b1c2e;
+      --text-secondary: #4a5b6e;
+      --text-tertiary: #8e9eae;
+      --border-light: #eef2f8;
+      --border-medium: #e2e8f0;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.03);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.18);
+      --shadow-glow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+
+      --blue: #2266f0;
+      --blue-dark: #1a54c4;
+      --blue-soft: #eef4ff;
+      --green: #16a34a;
+      --green-soft: #e8f5ef;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #e53e3e;
+      --red-soft: #fef2f2;
+
+      --gradient-primary: linear-gradient(135deg, #2266f0 0%, #1a46b0 100%);
+      --gradient-success: linear-gradient(135deg, #16a34a, #15803d);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0c12;
+        --surface: #12151e;
+        --surface-2: #1a1f2a;
+        --surface-elevated: #1e2432;
+        --text-primary: #edf2f7;
+        --text-secondary: #a0b3cc;
+        --text-tertiary: #5f6f84;
+        --border-light: #1f2532;
+        --border-medium: #2a3140;
+        --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.5);
+        --blue-soft: #17213a;
+        --green-soft: #0f2418;
+        --amber-soft: #241d0b;
+        --red-soft: #2c1319;
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'SF Pro Text', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-weight: 450;
+      letter-spacing: -0.2px;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.6rem 1.2rem 5rem;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      animation: fadeSlideUp 0.3s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      background: linear-gradient(135deg, var(--text-primary), var(--blue));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.4px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 470;
+    }
+
+    .sec-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 14px 0;
+    }
+
+    .sec-lbl::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--border-medium), transparent);
+    }
+
+    /* Modern Buttons */
+    button {
+      font-family: inherit;
+      border: none;
+      background: var(--surface);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: var(--shadow-xs);
+      border: 1px solid var(--border-light);
+    }
+
+    button:hover {
+      background: var(--surface-2);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      box-shadow: 0 4px 12px rgba(34, 102, 240, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(34, 102, 240, 0.35);
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #2b6ef0, #1a46b0);
+    }
+
+    .btn-danger {
+      color: var(--red);
+      background: transparent;
+      border: 1px solid var(--border-medium);
+      box-shadow: none;
+    }
+
+    .btn-danger:hover {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #e53e3e;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: var(--border-medium);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      font-size: 20px;
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 12px;
+      border-radius: 30px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .topbar-badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Request Cards (modern glass) */
+    .req-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .req-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--blue);
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    .req-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .req-card:hover::before {
+      opacity: 1;
+    }
+
+    .req-label {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .req-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 6px 0 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient-success);
+      border-radius: 10px;
+      transition: width 0.45s ease;
+    }
+
+    /* Name Grid – elegant cards */
+    .name-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .name-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-weight: 550;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .name-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .name-btn.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      background: var(--green);
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .team-progress {
+      background: var(--surface-2);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .team-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--border-medium);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .team-bar-fill {
+      background: var(--blue);
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    /* Day row modern */
+    .days-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-row {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      transition: 0.15s;
+    }
+
+    .day-name {
+      font-weight: 700;
+      min-width: 70px;
+      font-size: 15px;
+    }
+
+    .day-date-lbl {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      min-width: 60px;
+    }
+
+    .ac-wrap {
+      flex: 2;
+      min-width: 180px;
+      position: relative;
+    }
+
+    .ac-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--border-medium);
+      background: var(--surface);
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .ac-wrap input:focus {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-glow);
+      outline: none;
+    }
+
+    .ac-wrap input.has-val {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .ac-drop {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      display: none;
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border-light);
+    }
+
+    .ac-drop.open {
+      display: block;
+      animation: dropFade 0.12s ease;
+    }
+
+    @keyframes dropFade {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ac-item {
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.08s linear;
+    }
+
+    .ac-item:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    /* Day tabs (modern pill) */
+    .day-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .day-tab {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-weight: 550;
+      white-space: nowrap;
+    }
+
+    .day-tab.active {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+      box-shadow: 0 4px 12px rgba(34, 102, 240, 0.3);
+    }
+
+    /* Team summary cards */
+    .team-section {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+    }
+
+    .member-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 10px;
+      background: var(--border-medium);
+    }
+
+    .dot.filled {
+      background: var(--green);
+      box-shadow: 0 0 0 2px var(--green-soft);
+    }
+
+    .loc-badge {
+      background: var(--blue-soft);
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .missing-pill {
+      background: var(--amber-soft);
+      border-right: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    /* Manager form */
+    .mgr-form {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .date-row input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--border-medium);
+      background: var(--surface);
+    }
+
+    .mgr-req-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    /* Output box */
+    .output-box {
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin-top: 20px;
+      position: relative;
+      border: 1px solid var(--border-medium);
+    }
+
+    .output-box pre {
+      font-family: 'SF Mono', monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      direction: rtl;
+      max-height: 280px;
+      overflow: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(15, 25, 35, 0.92);
+      backdrop-filter: blur(16px);
+      color: white;
+      padding: 12px 26px;
+      border-radius: 60px;
+      font-weight: 550;
+      font-size: 13px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .back-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .summary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="screen active" id="screen-home">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-badge">☁️ ענן 9900 | שליטה מבצעית</div>
+          <h1>כס״ל ושליטה</h1>
+          <div class="sub">ניהול משימות, מיקומים ודיווחים בזמן אמת</div>
+        </div>
+        <button class="btn-ghost" onclick="showMgr()" style="display:flex;align-items:center;gap:6px"><span>⚙️</span>
+          ניהול</button>
+      </div>
+      <div id="req-list">
+        <div style="color:var(--text-secondary); padding:2rem;text-align:center">טוען בקשות...</div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-pick">
+      <div class="back-row"><button class="btn-icon" onclick="showHome()">←</button>
+        <div>
+          <h2 id="pick-req-label"></h2>
+          <div class="sub" id="pick-req-dates"></div>
+        </div>
+      </div>
+      <div id="names-container"></div>
+    </div>
+
+    <div class="screen" id="screen-fill">
+      <div class="back-row"><button class="btn-icon" onclick="showPick()">←</button>
+        <div>
+          <h2 id="fill-name"></h2>
+          <div class="sub" id="fill-req-label"></div>
+        </div>
+      </div>
+      <div class="days-form" id="days-form"></div>
+      <div class="row-actions"><button class="btn-primary" onclick="saveAndBack()">✓ שמור וחזור</button><button
+          class="btn-ghost" onclick="showPick()">ביטול</button><button class="btn-danger" style="margin-right:auto"
+          onclick="clearMember()">🗑 מחק הכל</button></div>
+      <div id="fill-err"></div>
+    </div>
+
+    <div class="screen" id="screen-summary">
+      <div class="back-row"><button class="btn-icon" onclick="showPick()">←</button>
+        <div>
+          <h2>סיכום מבצעי</h2>
+          <div class="sub" id="sum-sub"></div>
+        </div>
+      </div>
+      <div class="day-tabs" id="sum-tabs"></div>
+      <div id="sum-body"></div>
+      <div class="row-actions"><button class="btn-primary" onclick="genOutput(false)">📋 העתק יום זה</button><button
+          onclick="genOutput(true)">📄 כל הבקשה</button></div>
+      <div id="output-area"></div>
+    </div>
+
+    <div class="screen" id="screen-mgr">
+      <div class="back-row"><button class="btn-icon" onclick="showHome()">←</button>
+        <div>
+          <h2>מרכז שליטה</h2>
+          <div class="sub">יצירה וניהול בקשות</div>
+        </div>
+      </div>
+      <div class="mgr-form">
+        <h3 style="margin-bottom:16px">➕ בקשה חדשה</h3>
+        <div><label class="sec-lbl" style="margin:0 0 8px 0">תווית ייחודית</label><input id="mgr-label" type="text"
+            class="field-input" style="width:100%;padding:12px" placeholder='לדוגמה: "מבצע סופה 25"' /></div>
+        <div class="date-grid" id="mgr-date-grid"></div><button class="btn-primary" onclick="createRequest()">צור
+          בקשה</button>
+        <div id="mgr-err" style="margin-top:10px"></div>
+      </div>
+      <div class="sec-lbl">בקשות פעילות</div>
+      <div id="mgr-req-list"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let allRequests = [], allMembers = [], allCities = [], currentReq = null, reqData = {}, currentName = '', sumDayIdx = 0;
+    const DAY_HE = { thu: 'חמישי', fri: 'שישי', sat: 'שבת', sun: 'ראשון', mon: 'שני', tue: 'שלישי', wed: 'רביעי' };
+    const MGR_DAYS = [{ key: 'thu', he: 'חמישי' }, { key: 'fri', he: 'שישי' }, { key: 'sat', he: 'שבת' }, { key: 'sun', he: 'ראשון' }, { key: 'mon', he: 'שני' }, { key: 'tue', he: 'שלישי' }, { key: 'wed', he: 'רביעי' }];
+
+    async function api(method, path, body) {
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (body !== undefined) opts.body = JSON.stringify(body);
+      const r = await fetch('/api' + path, opts);
+      if (!r.ok) throw new Error(await r.text());
+      return r.json();
+    }
+    function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0, 0); }
+    async function showHome() { showScreen('screen-home'); document.getElementById('output-area').innerHTML = ''; await loadHome(); }
+    async function loadHome() {
+      const container = document.getElementById('req-list');
+      try {
+        [allRequests, allMembers] = await Promise.all([api('GET', '/requests'), allMembers.length ? allMembers : api('GET', '/members')]);
+        if (!allMembers.length) allMembers = await api('GET', '/members');
+      } catch (e) { container.innerHTML = `<div class="err">שגיאה: ${e.message}</div>`; return; }
+      if (!allRequests.length) { container.innerHTML = '<div style="text-align:center;padding:3rem;color:var(--text-tertiary)">📭 אין בקשות פתוחות. מנהל יכול ליצור בקשה.</div>'; return; }
+      container.innerHTML = '';
+      for (const req of allRequests) {
+        let data = {};
+        try { data = await api('GET', `/requests/${req.id}/locations`); } catch (e) { }
+        const total = allMembers.length;
+        const filled = allMembers.filter(m => { const md = data[m.name] || {}; return req.days.some(d => (md[d.key] || '').trim()); }).length;
+        const pct = total ? Math.round(filled / total * 100) : 0;
+        const dates = req.days.map(d => `${d.he} ${fmtIso(d.date_iso)}`).join('  •  ');
+        const card = document.createElement('div'); card.className = 'req-card';
+        card.innerHTML = `<div class="req-label">${req.label}</div><div class="req-meta">${dates}</div><div class="req-progress"><div class="progress-pct" style="display:flex;justify-content:space-between;font-size:12px"><span>${filled}/${total} דיווחו</span><span style="font-weight:700">${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+        card.onclick = () => openRequest(req);
+        container.appendChild(card);
+      }
+    }
+    async function openRequest(req) { currentReq = req; try { reqData = await api('GET', `/requests/${req.id}/locations`); } catch (e) { reqData = {}; } document.getElementById('pick-req-label').innerText = req.label; document.getElementById('pick-req-dates').innerHTML = req.days.map(d => `${d.he} ${fmtIso(d.date_iso)}`).join('  •  '); renderNameGrid(); showScreen('screen-pick'); }
+    function showPick() { renderNameGrid(); showScreen('screen-pick'); }
+
+    function renderNameGrid() {
+      const teams = [...new Set(allMembers.map(m => m.team))];
+      const container = document.getElementById('names-container'); container.innerHTML = '';
+      const sb = document.createElement('button'); sb.className = 'summary-btn'; sb.innerHTML = '📊 תצוגת סיכום ושליטה'; sb.onclick = showSummary; container.appendChild(sb);
+      for (const team of teams) {
+        const mems = allMembers.filter(m => m.team === team);
+        let filledTeamCount = 0;
+        for (const m of mems) {
+          const memberData = reqData[m.name] || {};
+          const hasAny = currentReq.days.some(d => (memberData[d.key] || '').trim());
+          if (hasAny) filledTeamCount++;
+        }
+        const teamPercent = mems.length ? Math.round((filledTeamCount / mems.length) * 100) : 0;
+        const headerDiv = document.createElement('div'); headerDiv.className = 'sec-lbl'; headerDiv.innerHTML = `צוות ${team}  •  ${filledTeamCount}/${mems.length}`;
+        container.appendChild(headerDiv);
+        const progressWrap = document.createElement('div'); progressWrap.className = 'team-progress';
+        progressWrap.innerHTML = `<span>השלמה בצוות</span><div class="team-bar"><div class="team-bar-fill" style="width:${teamPercent}%"></div></div><span style="font-weight:700">${teamPercent}%</span>`;
+        container.appendChild(progressWrap);
+        const grid = document.createElement('div'); grid.className = 'name-grid';
+        for (const m of mems) {
+          const md = reqData[m.name] || {};
+          const done = currentReq.days.some(d => (md[d.key] || '').trim());
+          const btn = document.createElement('button'); btn.className = `name-btn ${done ? 'done' : ''}`;
+          btn.innerHTML = done ? `<span>${m.name}</span><span class="check-icon">✓</span>` : `<span>${m.name}</span>`;
+          btn.onclick = () => openFill(m.name);
+          grid.appendChild(btn);
+        }
+        container.appendChild(grid);
+      }
+    }
+    async function openFill(name) {
+      currentName = name; document.getElementById('fill-name').innerText = name; document.getElementById('fill-req-label').innerText = currentReq.label;
+      document.getElementById('fill-err').innerHTML = '';
+      if (!allCities.length) { try { allCities = await api('GET', '/cities'); } catch (e) { } }
+      const saved = reqData[name] || {};
+      const form = document.getElementById('days-form'); form.innerHTML = '';
+      for (const day of currentReq.days) {
+        const val = (saved[day.key] || '').trim();
+        const row = document.createElement('div'); row.className = 'day-row';
+        row.innerHTML = `<span class="day-name">${day.he}</span><span class="day-date-lbl">${fmtIso(day.date_iso)}</span><div class="ac-wrap"><input type="text" placeholder="מיקום / יישוב" value="${escapeHtml(val)}" data-key="${day.key}" class="${val ? 'has-val' : ''}" autocomplete="off"/><div class="ac-drop"></div></div>`;
+        const inp = row.querySelector('input'), drop = row.querySelector('.ac-drop');
+        bindAutocomplete(inp, drop);
+        form.appendChild(row);
+      }
+      showScreen('screen-fill');
+    }
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function (m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
+    function bindAutocomplete(inp, drop) {
+      let activeIdx = -1;
+      function renderDrop(q) {
+        const lq = q.trim(); let matches = allCities.filter(c => c.includes(lq));
+        drop.innerHTML = ''; activeIdx = -1;
+        if (!lq && !matches.length) { drop.classList.remove('open'); return; }
+        const showAdd = lq && !allCities.some(c => c === lq);
+        if (!matches.length && !showAdd) { drop.classList.remove('open'); return; }
+        matches.slice(0, 10).forEach((c, i) => { const div = document.createElement('div'); div.className = 'ac-item'; div.textContent = c; div.onmousedown = e => { e.preventDefault(); selectCity(inp, drop, c); }; drop.appendChild(div); });
+        if (showAdd) { const addDiv = document.createElement('div'); addDiv.className = 'ac-item add-new'; addDiv.textContent = `+ הוסף "${lq}"`; addDiv.onmousedown = e => { e.preventDefault(); addNewCity(inp, drop, lq); }; drop.appendChild(addDiv); }
+        drop.classList.add('open');
+      }
+      inp.addEventListener('input', () => { inp.className = inp.value.trim() ? 'has-val' : ''; renderDrop(inp.value); });
+      inp.addEventListener('focus', () => renderDrop(inp.value));
+      inp.addEventListener('blur', () => setTimeout(() => drop.classList.remove('open'), 150));
+      inp.addEventListener('keydown', e => { const items = drop.querySelectorAll('.ac-item'); if (e.key === 'ArrowDown') { activeIdx = Math.min(activeIdx + 1, items.length - 1); highlight(items); e.preventDefault(); } else if (e.key === 'ArrowUp') { activeIdx = Math.max(activeIdx - 1, 0); highlight(items); e.preventDefault(); } else if (e.key === 'Enter' && activeIdx >= 0) { items[activeIdx].onmousedown({ preventDefault: () => { } }); e.preventDefault(); } else if (e.key === 'Escape') drop.classList.remove('open'); });
+      function highlight(items) { items.forEach((it, i) => it.classList.toggle('active', i === activeIdx)); if (activeIdx >= 0) items[activeIdx]?.scrollIntoView({ block: 'nearest' }); }
+    }
+    function selectCity(inp, drop, city) { inp.value = city; inp.className = 'has-val'; drop.classList.remove('open'); }
+    async function addNewCity(inp, drop, name) { try { await api('POST', '/cities', { name }); allCities.push(name); allCities.sort(); selectCity(inp, drop, name); toast(`"${name}" נוספה`); } catch (e) { toast('שגיאה'); } }
+    async function saveAndBack() {
+      const inputs = document.querySelectorAll('#days-form input'); const days = {}; inputs.forEach(inp => { days[inp.dataset.key] = inp.value.trim(); });
+      try { await api('POST', '/locations', { request_id: currentReq.id, member: currentName, days }); reqData[currentName] = days; toast('✓ נשמר בהצלחה'); showPick(); } catch (e) { document.getElementById('fill-err').innerHTML = `<div class="err">שגיאה: ${e.message}</div>`; }
+    }
+    async function clearMember() { if (!confirm(`למחוק את כל הדיווחים עבור ${currentName}?`)) return; try { await api('DELETE', `/requests/${currentReq.id}/locations/${encodeURIComponent(currentName)}`); delete reqData[currentName]; toast('נמחק בהצלחה'); showPick(); } catch (e) { alert(e.message); } }
+    function showSummary() { sumDayIdx = 0; document.getElementById('sum-sub').innerText = currentReq.label; renderSumTabs(); renderSumBody(); showScreen('screen-summary'); }
+    function renderSumTabs() { const tabsDiv = document.getElementById('sum-tabs'); tabsDiv.innerHTML = ''; currentReq.days.forEach((day, i) => { const btn = document.createElement('button'); btn.className = `day-tab ${i === sumDayIdx ? 'active' : ''}`; btn.textContent = `${day.he} ${fmtIso(day.date_iso)}`; btn.onclick = () => { sumDayIdx = i; renderSumTabs(); renderSumBody(); }; tabsDiv.appendChild(btn); }); }
+    function renderSumBody() {
+      const day = currentReq.days[sumDayIdx]; const bodyDiv = document.getElementById('sum-body'); bodyDiv.innerHTML = ''; const missing = allMembers.filter(m => !((reqData[m.name] || {})[day.key] || '').trim()); if (missing.length) { const pill = document.createElement('div'); pill.className = 'missing-pill'; pill.innerHTML = `<strong>⚠️ טרם דיווחו (${missing.length}):</strong> ${missing.map(m => m.name).join(', ')}`; bodyDiv.appendChild(pill); }
+      const teams = [...new Set(allMembers.map(m => m.team))]; teams.forEach(team => { const mems = allMembers.filter(m => m.team === team); const filled = mems.filter(m => ((reqData[m.name] || {})[day.key] || '').trim()).length; const sec = document.createElement('div'); sec.className = 'team-section'; sec.innerHTML = `<div class="team-header"><span class="team-name">צוות ${team}</span><span class="team-count">${filled}/${mems.length}</span></div>`; mems.forEach(m => { const loc = ((reqData[m.name] || {})[day.key] || '').trim(); const line = document.createElement('div'); line.className = 'member-line'; line.innerHTML = `<div class="dot ${loc ? 'filled' : 'empty'}"></div><span>${m.name}</span><span class="member-loc">${loc ? `<span class="loc-badge">${loc}</span>` : '—'}</span>`; sec.appendChild(line); }); bodyDiv.appendChild(sec); });
+    }
+    function buildDayText(idx) { const day = currentReq.days[idx]; const teams = [...new Set(allMembers.map(m => m.team))]; let lines = [`כס״ל ושליטה - תחום ענן 9900 - *יום ${day.he}*`]; teams.forEach(team => { const mems = allMembers.filter(m => m.team === team); const filled = mems.filter(m => ((reqData[m.name] || {})[day.key] || '').trim()).length; lines.push(`${team === 'רוחבי' ? `רוחבי סה"כ ${filled}/${mems.length}` : `צוות ${team} סה״כ ${filled}/${mems.length}`}`); mems.forEach(m => { const loc = ((reqData[m.name] || {})[day.key] || '').trim(); lines.push(`${m.name} - ${loc || '___'}`); }); }); return lines.join('\n'); }
+    function genOutput(all) { const text = all ? currentReq.days.map((_, i) => buildDayText(i)).join('\n\n---\n\n') : buildDayText(sumDayIdx); document.getElementById('output-area').innerHTML = `<div class="output-box"><button class="btn-sm output-copy" onclick="doCopy(this)">📋 העתק טקסט</button><pre>${text}</pre></div>`; }
+    function doCopy(btn) { navigator.clipboard.writeText(btn.nextElementSibling.textContent).then(() => { btn.textContent = '✓ הועתק'; toast('הועתק ללוח'); setTimeout(() => btn.textContent = '📋 העתק טקסט', 2000); }); }
+    function showMgr() { buildDateGrid(); renderMgrReqList(); showScreen('screen-mgr'); }
+    function buildDateGrid() { const grid = document.getElementById('mgr-date-grid'); grid.innerHTML = ''; MGR_DAYS.forEach(day => { const wrap = document.createElement('div'); wrap.className = 'date-row'; wrap.innerHTML = `<label class="sec-lbl" style="margin:0 0 4px 0">${day.he}</label><input type="date" id="mgr-${day.key}" style="padding:10px"/>`; grid.appendChild(wrap); }); }
+    async function createRequest() { const label = document.getElementById('mgr-label').value.trim(); const errDiv = document.getElementById('mgr-err'); if (!label) { errDiv.innerText = 'יש להזין תווית'; return; } const days = []; MGR_DAYS.forEach(day => { const val = document.getElementById('mgr-' + day.key).value; if (val) days.push({ key: day.key, date_iso: val, he: day.he }); }); if (!days.length) { errDiv.innerText = 'בחר לפחות יום אחד'; return; } try { await api('POST', '/requests', { label, days }); document.getElementById('mgr-label').value = ''; buildDateGrid(); toast('בקשה נוצרה'); await renderMgrReqList(); await loadHome(); } catch (e) { errDiv.innerText = 'שגיאה: ' + e.message; } }
+    async function renderMgrReqList() { const container = document.getElementById('mgr-req-list'); try { allRequests = await api('GET', '/requests'); } catch (e) { return; } if (!allRequests.length) { container.innerHTML = '<div style="color:var(--text-tertiary);padding:1rem">אין בקשות</div>'; return; } container.innerHTML = ''; allRequests.forEach(req => { const dates = req.days.map(d => `${d.he} ${fmtIso(d.date_iso)}`).join(' • '); const div = document.createElement('div'); div.className = 'mgr-req-item'; div.innerHTML = `<div><div style="font-weight:700">${req.label}</div><div style="font-size:12px;color:var(--text-secondary)">${dates}</div></div><button class="btn-sm btn-danger" onclick="deleteRequest(${req.id})">🗑 מחק</button>`; container.appendChild(div); }); }
+    async function deleteRequest(id) { if (!confirm('מחיקה סופית?')) return; try { await api('DELETE', `/requests/${id}`); toast('נמחק'); await renderMgrReqList(); await loadHome(); } catch (e) { alert(e.message); } }
+    function fmtIso(iso) { if (!iso) return ''; const [, m, d] = iso.split('-'); return `${d}/${m}`; }
+    function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2300); }
+    showHome();
+  </script>
+</body>
+
+</html>
