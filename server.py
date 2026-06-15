@@ -112,8 +112,8 @@ def create_request(req: CreateRequest):
     if not req.days:
         raise HTTPException(400, "No days provided")
     for d in req.days:
-        if d["key"] not in DAY_KEYS:
-            raise HTTPException(400, f"Unknown day key: {d['key']}")
+        if "key" not in d or "date_iso" not in d or "he" not in d:
+            raise HTTPException(400, "Invalid day format")
     with get_conn() as conn:
         cur = conn.execute(
             "INSERT INTO requests(label, days_json) VALUES(?,?)",
