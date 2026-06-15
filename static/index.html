@@ -14,6 +14,7 @@
     }
 
     :root {
+      color-scheme: light;
       --radius-xl: 28px;
       --radius-lg: 20px;
       --radius-md: 16px;
@@ -55,6 +56,7 @@
 
     @media (prefers-color-scheme: dark) {
       :root {
+        color-scheme: dark;
         --bg: #0a0c12;
         --surface: #12151e;
         --surface-2: #1a1f2a;
@@ -450,6 +452,7 @@
       border-radius: var(--radius-xs);
       border: 1.5px solid var(--border-medium);
       background: var(--surface);
+      color: var(--text-primary);
       font-size: 14px;
       transition: 0.2s;
     }
@@ -601,6 +604,19 @@
       border: 1px solid var(--border-light);
     }
 
+    .field-input {
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--border-medium);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .field-input:focus {
+      border-color: var(--blue);
+      outline: none;
+    }
+
     .date-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -614,6 +630,8 @@
       border-radius: var(--radius-xs);
       border: 1.5px solid var(--border-medium);
       background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
     }
 
     .mgr-req-item {
